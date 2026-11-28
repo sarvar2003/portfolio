@@ -8,6 +8,32 @@
 <link rel="stylesheet" href="style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Language switcher styles (self-contained, uses your existing colour variables) -->
+<style>
+.lang {
+  display: inline-flex; align-items: center; flex-shrink: 0;
+  border: 1px solid var(--border-hover, rgba(255,215,0,0.35));
+  border-radius: 8px; overflow: hidden;
+  background: rgba(255,255,255,0.02);
+}
+.lang-ico { display: flex; align-items: center; padding: 0 6px 0 9px; color: var(--comment, #546E7A); }
+.lang-ico svg { width: 14px; height: 14px; }
+.lang button {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.5px;
+  background: transparent; color: var(--text-mid, #9AA5BE);
+  border: none; border-left: 1px solid var(--border, rgba(255,215,0,0.12));
+  padding: 7px 9px; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang button:hover { color: var(--yellow, #FFD700); }
+.lang button.active { background: var(--yellow, #FFD700); color: #1A1A2E; }
+.lang button:focus-visible { outline: 2px solid var(--blue-light, #78B4E0); outline-offset: -2px; }
+@media (max-width: 480px) {
+  .lang-ico { display: none; }
+  .lang button { padding: 6px 8px; }
+}
+</style>
 </head>
 <body>
 
@@ -20,30 +46,43 @@
   </div>
   <div class="nav-right">
     <div class="nav-links">
-      <a href="#about">about</a>
-      <a href="#skills">skills</a>
-      <a href="#projects">projects</a>
-      <a href="#experience">exp</a>
-      <a href="#education">edu</a>
-      <a href="#awards">awards</a>
-      <a href="#contact">contact</a>
-      </div>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#about" data-i18n="nav.about">about</a>
+      <a href="#skills" data-i18n="nav.skills">skills</a>
+      <a href="#projects" data-i18n="nav.projects">projects</a>
+      <a href="#experience" data-i18n="nav.exp">exp</a>
+      <a href="#education" data-i18n="nav.edu">edu</a>
+      <a href="#awards" data-i18n="nav.awards">awards</a>
+      <a href="#contact" data-i18n="nav.contact">contact</a>
+    </div>
+
+    <!-- Language switcher -->
+    <div class="lang" role="group" aria-label="Language">
+      <span class="lang-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/>
+        </svg>
+      </span>
+      <button type="button" data-lang="uz" title="O'zbekcha" aria-pressed="false">UZ</button>
+      <button type="button" data-lang="ru" title="Русский" aria-pressed="false">RU</button>
+      <button type="button" data-lang="en" title="English" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <!-- Mobile menu -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#about" onclick="closeMenu()">about</a>
-  <a href="#skills" onclick="closeMenu()">skills</a>
-  <a href="#projects" onclick="closeMenu()">projects</a>
-  <a href="#experience" onclick="closeMenu()">experience</a>
-  <a href="#education" onclick="closeMenu()">education</a>
-  <a href="#awards" onclick="closeMenu()">awards</a>
-  <a href="#contact" onclick="closeMenu()">contact</a>
-  <a href="CV_Sarvarbek_Juraev.pdf" download onclick="closeMenu()">↓ download cv</a>
+  <a href="#about" onclick="closeMenu()" data-i18n="nav.about">about</a>
+  <a href="#skills" onclick="closeMenu()" data-i18n="nav.skills">skills</a>
+  <a href="#projects" onclick="closeMenu()" data-i18n="nav.projects">projects</a>
+  <a href="#experience" onclick="closeMenu()" data-i18n="nav.expm">experience</a>
+  <a href="#education" onclick="closeMenu()" data-i18n="nav.edum">education</a>
+  <a href="#awards" onclick="closeMenu()" data-i18n="nav.awards">awards</a>
+  <a href="#contact" onclick="closeMenu()" data-i18n="nav.contact">contact</a>
+  <a href="CV_Sarvarbek_Juraev.pdf" download class="js-cv" onclick="closeMenu()" data-i18n="cv">↓ download cv</a>
 </div>
 
 <main>
@@ -51,12 +90,12 @@
 <!-- ── Hero ─────────────────────────────────────────── -->
 <section id="hero">
   <div>
-    <div class="hero-tag">open to work · Warsaw, Poland</div>
+    <div class="hero-tag" data-i18n="hero.tag">open to work · Namangan, Uzbekistan</div>
     <h1 class="hero-name">Sarvarbek<br><span class="last">Juraev.</span></h1>
     <p class="hero-role"><span class="arrow">@</span>backend_engineer · Python · Django · Flask</p>
-    <p class="hero-desc">Backend engineer with hands-on experience building scalable RESTful APIs and distributed systems. Passionate about clean architecture, database optimization, and code that scales.</p>
+    <p class="hero-desc" data-i18n="hero.desc">Backend engineer with hands-on experience building scalable RESTful APIs and distributed systems. Passionate about clean architecture, database optimization, and code that scales.</p>
     <div class="hero-actions">
-      <a href="CV_Sarvarbek_Juraev.pdf" download class="btn-cv">↓ download cv</a>
+      <a href="CV_Sarvarbek_Juraev.pdf" download class="btn-cv js-cv" data-i18n="cv">↓ download cv</a>
       <a href="#contact" class="btn-primary">contact_me()</a>
     </div>
   </div>
@@ -73,50 +112,49 @@
       <div>&nbsp;&nbsp;gpa: <span class="py-num">3.99</span></div>
       <div>&nbsp;&nbsp;open: <span class="py-bool">True</span></div>
       <br>
-      <!-- Open for new roles -->
-      <div><span class="py-comment"># Open for new roles</span></div>
+      <div><span class="py-comment" data-i18n="term.comment"># Open for new roles</span></div>
       <div><span class="py-kw">if</span> self.open:</div>
-      <div>&nbsp;&nbsp;print(<span class="py-str">"Let's connect!"</span>)</div>   
+      <div>&nbsp;&nbsp;print(<span class="py-str" data-i18n="term.print">"Let's connect!"</span>)</div>
     </div>
   </div>
 </section>
 
 <!-- ── About ─────────────────────────────────────────── -->
 <section id="about">
-  <p class="section-label">about me</p>
+  <p class="section-label" data-i18n="about.label">about me</p>
   <h2 class="section-title"><span class="kw">def</span> <span class="fn">about</span><span class="paren">(<span class="self">self</span>):</span></h2>
   <div class="about-grid">
     <div class="about-text">
-      <p>I'm a backend engineer focused on building reliable, high-performance systems using Python and its ecosystem. I care deeply about clean architecture, efficient database design, and APIs that other developers love to use.</p>
-      <p>I graduated from Vistula University with a B.Sc. in Computer Science, achieving a 3.99 GPA. I've competed in Google Kickstart globally and reached the national finals of the Collegiate Olympics in Informatics in Uzbekistan.</p>
+      <p data-i18n="about.p1">I'm a backend engineer focused on building reliable, high-performance systems using Python and its ecosystem. I care deeply about clean architecture, efficient database design, and APIs that other developers love to use.</p>
+      <p data-i18n="about.p2">I graduated from Vistula University with a B.Sc. in Computer Science, achieving a 3.99 GPA. I've competed in Google Kickstart globally and reached the national finals of the Collegiate Olympics in Informatics in Uzbekistan.</p>
     </div>
     <div class="about-stats">
-      <div class="stat-card"><div class="stat-icon">🐍</div><div><div class="stat-num">2+</div><div class="stat-lbl">years professional exp</div></div></div>
-      <div class="stat-card"><div class="stat-icon">⚙️</div><div><div class="stat-num">200K</div><div class="stat-lbl">concurrent users served</div></div></div>
-      <div class="stat-card"><div class="stat-icon">⚡</div><div><div class="stat-num">50%</div><div class="stat-lbl">CI/CD runtime cut</div></div></div>
+      <div class="stat-card"><div class="stat-icon">🐍</div><div><div class="stat-num">2+</div><div class="stat-lbl" data-i18n="stat.1">years professional exp</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⚙️</div><div><div class="stat-num">200K</div><div class="stat-lbl" data-i18n="stat.2">concurrent users served</div></div></div>
+      <div class="stat-card"><div class="stat-icon">⚡</div><div><div class="stat-num">50%</div><div class="stat-lbl" data-i18n="stat.3">CI/CD runtime cut</div></div></div>
     </div>
   </div>
 </section>
 
 <!-- ── Skills ────────────────────────────────────────── -->
 <section id="skills">
-  <p class="section-label">technical skills</p>
+  <p class="section-label" data-i18n="skills.label">technical skills</p>
   <h2 class="section-title"><span class="kw">import</span> <span class="fn">skills</span></h2>
   <div class="skills-grid">
     <div class="skill-group">
-      <div class="sg-header"><div class="sg-dot" style="background:var(--blue)"></div><span class="sg-title" style="color:var(--blue-light)">Languages</span></div>
+      <div class="sg-header"><div class="sg-dot" style="background:var(--blue)"></div><span class="sg-title" style="color:var(--blue-light)" data-i18n="sg.lang">Languages</span></div>
       <span class="skill-tag">Python</span><span class="skill-tag">JavaScript</span><span class="skill-tag">Golang</span>
     </div>
     <div class="skill-group">
-      <div class="sg-header"><div class="sg-dot" style="background:var(--purple)"></div><span class="sg-title" style="color:var(--purple)">Frameworks</span></div>
+      <div class="sg-header"><div class="sg-dot" style="background:var(--purple)"></div><span class="sg-title" style="color:var(--purple)" data-i18n="sg.fw">Frameworks</span></div>
       <span class="skill-tag">Django</span><span class="skill-tag">Flask</span><span class="skill-tag">ReactJS</span><span class="skill-tag">VueJS</span>
     </div>
     <div class="skill-group">
-      <div class="sg-header"><div class="sg-dot" style="background:var(--green)"></div><span class="sg-title" style="color:var(--green)">Databases</span></div>
+      <div class="sg-header"><div class="sg-dot" style="background:var(--green)"></div><span class="sg-title" style="color:var(--green)" data-i18n="sg.db">Databases</span></div>
       <span class="skill-tag">PostgreSQL</span><span class="skill-tag">MySQL</span><span class="skill-tag">Redis</span>
     </div>
     <div class="skill-group wide">
-      <div class="sg-header"><div class="sg-dot" style="background:var(--orange)"></div><span class="sg-title" style="color:var(--orange)">Infrastructure &amp; Tools</span></div>
+      <div class="sg-header"><div class="sg-dot" style="background:var(--orange)"></div><span class="sg-title" style="color:var(--orange)" data-i18n="sg.infra">Infrastructure &amp; Tools</span></div>
       <span class="skill-tag">Docker</span><span class="skill-tag">Google Cloud</span><span class="skill-tag">Linux</span>
       <span class="skill-tag">Microservices</span><span class="skill-tag">Git / GitHub</span><span class="skill-tag">REST</span>
       <span class="skill-tag">Swagger</span><span class="skill-tag">CI/CD</span>
@@ -126,18 +164,18 @@
 
 <!-- ── Projects ──────────────────────────────────────── -->
 <section id="projects">
-  <p class="section-label">selected projects</p>
+  <p class="section-label" data-i18n="projects.label">selected projects</p>
   <h2 class="section-title"><span class="kw">def</span> <span class="fn">get_projects</span><span class="paren">():</span></h2>
   <div class="projects-list">
     <div class="project-card">
       <div>
-        <div class="p-meta"><span class="p-num">01</span><span class="p-status live">● live</span></div>
+        <div class="p-meta"><span class="p-num">01</span><span class="p-status live" data-i18n="p.live">● live</span></div>
         <p class="p-title">TezSpider</p>
-        <p class="p-desc">Distributed music streaming service that crawls and serves music at scale.</p>
+        <p class="p-desc" data-i18n="p1.desc">Distributed music streaming service that crawls and serves music at scale.</p>
         <ul class="p-bullets">
-          <li>Crawls 5 music websites in parallel using distributed scraping</li>
-          <li>Serves up to 200K concurrent users streaming music</li>
-          <li>Redis LFU caching for optimized song delivery performance</li>
+          <li data-i18n="p1.b1">Crawls 5 music websites in parallel using distributed scraping</li>
+          <li data-i18n="p1.b2">Serves up to 200K concurrent users streaming music</li>
+          <li data-i18n="p1.b3">Redis LFU caching for optimized song delivery performance</li>
         </ul>
         <div class="p-tags">
           <span class="p-tag">Golang</span><span class="p-tag">ReactJS</span>
@@ -149,12 +187,12 @@
     <a href="https://kiskaurl.vercel.app/" style="text-decoration:none" target="_blank" rel="noopener">
       <div class="project-card">
         <div>
-          <div class="p-meta"><span class="p-num">02</span><span class="p-status live">● live</span></div>
+          <div class="p-meta"><span class="p-num">02</span><span class="p-status live" data-i18n="p.live">● live</span></div>
           <p class="p-title">KiskaURL</p>
-          <p class="p-desc">URL shortening web service with analytics and custom hashing.</p>
+          <p class="p-desc" data-i18n="p2.desc">URL shortening web service with analytics and custom hashing.</p>
           <ul class="p-bullets">
-            <li>Shortens URLs using a customized MD5 hashing algorithm</li>
-            <li>Displays stats and details about recently shortened URLs</li>
+            <li data-i18n="p2.b1">Shortens URLs using a customized MD5 hashing algorithm</li>
+            <li data-i18n="p2.b2">Displays stats and details about recently shortened URLs</li>
           </ul>
           <div class="p-tags">
             <span class="p-tag">Python</span><span class="p-tag">ReactJS</span><span class="p-tag">MD5 Hashing</span>
@@ -168,18 +206,16 @@
         <div>
           <div class="p-meta">
             <span class="p-num">03</span>
-            <span class="p-status oss">⬡ open source</span>
+            <span class="p-status oss" data-i18n="p.oss">⬡ open source</span>
           </div>
 
           <p class="p-title">QuranPro</p>
 
-          <p class="p-desc">
-            Modern Quran platform with translations, audio recitations, and elegant reading experience.
-          </p>
+          <p class="p-desc" data-i18n="p3.desc">Modern Quran platform with translations, audio recitations, and elegant reading experience.</p>
 
           <ul class="p-bullets">
-            <li>Provides Quran reading with translations and verse navigation</li>
-            <li>Supports audio recitations and responsive modern UI</li>
+            <li data-i18n="p3.b1">Provides Quran reading with translations and verse navigation</li>
+            <li data-i18n="p3.b2">Supports audio recitations and responsive modern UI</li>
           </ul>
 
           <div class="p-tags">
@@ -197,18 +233,16 @@
         <div>
           <div class="p-meta">
             <span class="p-num">04</span>
-            <span class="p-status oss">⬡ open source</span>
+            <span class="p-status oss" data-i18n="p.oss">⬡ open source</span>
           </div>
 
           <p class="p-title">Sarva Framework</p>
 
-          <p class="p-desc">
-            Lightweight Python web framework built to explore backend architecture and core web framework internals.
-          </p>
+          <p class="p-desc" data-i18n="p4.desc">Lightweight Python web framework built to explore backend architecture and core web framework internals.</p>
 
           <ul class="p-bullets">
-            <li>Implements routing, request handling, and template rendering from scratch</li>
-            <li>Designed as a learning-focused framework inspired by modern backend architectures</li>
+            <li data-i18n="p4.b1">Implements routing, request handling, and template rendering from scratch</li>
+            <li data-i18n="p4.b2">Designed as a learning-focused framework inspired by modern backend architectures</li>
           </ul>
 
           <div class="p-tags">
@@ -226,19 +260,19 @@
 
 <!-- ── Experience ────────────────────────────────────── -->
 <section id="experience">
-  <p class="section-label">work experience</p>
+  <p class="section-label" data-i18n="exp.label">work experience</p>
   <h2 class="section-title"><span class="kw">career</span> <span class="fn">= []</span></h2>
   <div class="timeline">
     <div class="exp-item">
-      <div class="exp-year">Apr 2023 —<br>Nov 2023</div>
+      <div class="exp-year" data-i18n="exp.date">Apr 2023 —<br>Nov 2023</div>
       <div>
-        <p class="exp-role">Backend Engineer</p>
+        <p class="exp-role" data-i18n="exp.role">Backend Engineer</p>
         <p class="exp-co"><span class="at">@</span> Unaeon</p>
         <ul class="exp-bullets">
-          <li>Reduced test suite runtime by 50% by parallelizing the CI/CD pipeline, cutting release cycle time and computing costs.</li>
-          <li>Eliminated unplanned downtime across multiple backend services by identifying and resolving critical memory leaks.</li>
-          <li>Cut primary database load by implementing Redis LFU caching on high-frequency queries, improving API response times.</li>
-          <li>Delivered full CRUD REST APIs in Python/Django and authored Swagger docs accelerating frontend engineer onboarding.</li>
+          <li data-i18n="exp.b1">Reduced test suite runtime by 50% by parallelizing the CI/CD pipeline, cutting release cycle time and computing costs.</li>
+          <li data-i18n="exp.b2">Eliminated unplanned downtime across multiple backend services by identifying and resolving critical memory leaks.</li>
+          <li data-i18n="exp.b3">Cut primary database load by implementing Redis LFU caching on high-frequency queries, improving API response times.</li>
+          <li data-i18n="exp.b4">Delivered full CRUD REST APIs in Python/Django and authored Swagger docs accelerating frontend engineer onboarding.</li>
         </ul>
       </div>
     </div>
@@ -247,14 +281,14 @@
 
 <!-- ── Education ─────────────────────────────────────── -->
 <section id="education">
-  <p class="section-label">education</p>
+  <p class="section-label" data-i18n="edu.label">education</p>
   <h2 class="section-title"><span class="kw">class</span> <span class="fn">Education</span><span class="paren">:</span></h2>
   <div class="edu-card">
     <div>
-      <p class="edu-degree">B.Sc. Computer Science</p>
+      <p class="edu-degree" data-i18n="edu.degree">B.Sc. Computer Science</p>
       <p class="edu-school"><span class="at">@</span> Vistula University, Warsaw, Poland</p>
-      <p class="edu-dates">March 2022 — August 2025 &nbsp;·&nbsp; Graduated</p>
-      <p class="edu-detail">Focused on distributed systems, backend architecture, and software engineering principles. Completed coursework covering algorithms, databases, operating systems, and networked applications.</p>
+      <p class="edu-dates" data-i18n="edu.dates">March 2022 — August 2025 &nbsp;·&nbsp; Graduated</p>
+      <p class="edu-detail" data-i18n="edu.detail">Focused on distributed systems, backend architecture, and software engineering principles. Completed coursework covering algorithms, databases, operating systems, and networked applications.</p>
     </div>
     <div class="edu-gpa">
       <div class="gpa-num">3.99</div>
@@ -265,21 +299,21 @@
 
 <!-- ── Awards & Honours ──────────────────────────────── -->
 <section id="awards">
-  <p class="section-label">awards &amp; honours</p>
+  <p class="section-label" data-i18n="awards.label">awards &amp; honours</p>
   <h2 class="section-title"><span class="kw">yield</span> <span class="fn">achievements</span><span class="paren">()</span></h2>
   <div class="awards-grid">
     <div class="award-card">
       <div class="award-icon">🌍</div>
       <div>
-        <p class="award-title">Google Kickstart Round F 2022</p>
-        <p class="award-sub">Top 50% globally · Top 30% nationally<br>Competed against engineers worldwide</p>
+        <p class="award-title" data-i18n="aw1.title">Google Kickstart Round F 2022</p>
+        <p class="award-sub" data-i18n="aw1.sub">Top 50% globally · Top 30% nationally<br>Competed against engineers worldwide</p>
       </div>
     </div>
     <div class="award-card">
       <div class="award-icon">🏅</div>
       <div>
-        <p class="award-title">National Collegiate Olympics in Informatics</p>
-        <p class="award-sub">Finalist · Uzbekistan · January 2020<br>Top competitive programming competition nationally</p>
+        <p class="award-title" data-i18n="aw2.title">National Collegiate Olympics in Informatics</p>
+        <p class="award-sub" data-i18n="aw2.sub">Finalist · Uzbekistan · January 2020<br>Top competitive programming competition nationally</p>
       </div>
     </div>
   </div>
@@ -288,17 +322,14 @@
 <!-- ── Contact ───────────────────────────────────────── -->
 <section id="contact">
   <div class="contact-box">
-    <p class="section-label">get in touch</p>
+    <p class="section-label" data-i18n="contact.label">get in touch</p>
 
     <h2 class="section-title">
       <span class="fn">collaborate</span>
       <span class="paren">()</span>
     </h2>
 
-    <p class="contact-sub">
-      Seeking backend or full-stack engineering roles.
-      Open to remote and Warsaw-based opportunities.
-    </p>
+    <p class="contact-sub" data-i18n="contact.sub">Seeking backend or full-stack engineering roles. Open to remote and Namangan-based opportunities.</p>
 
     <div class="contact-links">
       <a href="mailto:saravarjuraev@gmail.com" class="c-link primary">
@@ -322,19 +353,177 @@
 
 </main>
 
-<footer><span class="py"># </span>Sarvarbek Juraev · Warsaw, Poland · 2026</footer>
+<footer><span class="py"># </span>Sarvarbek Juraev · <span data-i18n="footer.loc">Namangan, Uzbekistan</span> · 2026</footer>
 
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  hamburger.addEventListener('click', () => {
+(function () {
+  'use strict';
+
+  /* ── Settings ─────────────────────────────────────────
+     DEFAULT_LANG: language shown on a visitor's first visit
+                   ('uz', 'ru' or 'en'). Their choice is remembered.
+     CV_FILES:     point each language to its own PDF if you make
+                   Uzbek / Russian versions of your CV. */
+  var DEFAULT_LANG = 'uz';
+  var STORAGE_KEY = 'portfolio-lang';
+  var CV_FILES = {
+    en: 'CV_Sarvarbek_Juraev.pdf',
+    uz: 'CV_Sarvarbek_Juraev.pdf',
+    ru: 'CV_Sarvarbek_Juraev.pdf'
+  };
+
+  /* English is the text written in the HTML above (read back automatically).
+     Uzbek and Russian are defined here. */
+  var T = {
+    uz: {
+      "nav.about": "haqida", "nav.skills": "ko'nikmalar", "nav.projects": "loyihalar",
+      "nav.exp": "tajriba", "nav.edu": "ta'lim", "nav.awards": "mukofotlar", "nav.contact": "aloqa",
+      "nav.expm": "tajriba", "nav.edum": "ta'lim",
+      "cv": "↓ CV yuklab olish",
+      "hero.tag": "ish izlayapman · Namangan, O'zbekiston",
+      "hero.desc": "Kengaytiriladigan RESTful API'lar va taqsimlangan tizimlarni yaratishda amaliy tajribaga ega backend dasturchi. Toza arxitektura, ma'lumotlar bazasini optimallashtirish va masshtablanadigan kodga ishtiyoqmand.",
+      "term.comment": "# Yangi lavozimlarga ochiqman",
+      "term.print": "\"Bog'lanamiz!\"",
+      "about.label": "men haqimda",
+      "about.p1": "Men Python va uning ekotizimi yordamida ishonchli, yuqori samarali tizimlar quradigan backend dasturchiman. Toza arxitektura, samarali ma'lumotlar bazasi dizayni va boshqa dasturchilar yoqtiradigan API'larga alohida e'tibor beraman.",
+      "about.p2": "Men Vistula universitetini Computer Science yo'nalishi bo'yicha bakalavr (B.Sc.) darajasi bilan tamomlaganman, GPA — 3.99. Google Kickstart musobaqasida butun dunyo bo'ylab qatnashganman va O'zbekistonda Informatika bo'yicha Milliy talabalar olimpiadasi finalchisi bo'lganman.",
+      "stat.1": "yillik professional tajriba", "stat.2": "bir vaqtdagi foydalanuvchi", "stat.3": "CI/CD tezlashtirildi",
+      "skills.label": "texnik ko'nikmalar",
+      "sg.lang": "Dasturlash tillari", "sg.fw": "Freymvorklar", "sg.db": "Ma'lumotlar bazalari", "sg.infra": "Infratuzilma va vositalar",
+      "projects.label": "tanlangan loyihalar",
+      "p.live": "● faol", "p.oss": "⬡ ochiq manba",
+      "p1.desc": "Musiqani yig'ib, katta miqyosda taqdim etadigan taqsimlangan musiqa striming xizmati.",
+      "p1.b1": "5 ta musiqa saytini parallel ravishda taqsimlangan skreyping orqali yig'adi",
+      "p1.b2": "Bir vaqtning o'zida 200 mingtagacha foydalanuvchiga musiqa striming qiladi",
+      "p1.b3": "Qo'shiqlarni yetkazish tezligini oshirish uchun Redis LFU keshlash",
+      "p2.desc": "Tahlil va maxsus xeshlash imkoniyatiga ega URL qisqartirish veb-xizmati.",
+      "p2.b1": "Maxsus MD5 xeshlash algoritmi yordamida URL'larni qisqartiradi",
+      "p2.b2": "Yaqinda qisqartirilgan URL'lar bo'yicha statistika va tafsilotlarni ko'rsatadi",
+      "p3.desc": "Tarjimalar, audio qiroatlar va qulay o'qish tajribasiga ega zamonaviy Qur'on platformasi.",
+      "p3.b1": "Tarjimalar va oyatlar bo'ylab navigatsiya bilan Qur'on o'qish imkonini beradi",
+      "p3.b2": "Audio qiroatlarni va moslashuvchan zamonaviy interfeysni qo'llab-quvvatlaydi",
+      "p4.desc": "Backend arxitekturasi va veb-freymvorklarning ichki tuzilishini o'rganish uchun yaratilgan yengil Python veb-freymvorki.",
+      "p4.b1": "Marshrutlash, so'rovlarni qayta ishlash va shablonlarni render qilishni noldan amalga oshiradi",
+      "p4.b2": "Zamonaviy backend arxitekturalaridan ilhomlangan, o'rganishga yo'naltirilgan freymvork sifatida ishlab chiqilgan",
+      "exp.label": "ish tajribasi",
+      "exp.date": "Apr 2023 —<br>Noy 2023",
+      "exp.role": "Backend dasturchi",
+      "exp.b1": "CI/CD pipeline'ni parallellashtirish orqali test to'plami bajarilish vaqtini 50% ga qisqartirdi, bu release sikli va hisoblash xarajatlarini kamaytirdi.",
+      "exp.b2": "Muhim xotira sizib chiqishlarini (memory leak) aniqlab bartaraf etish orqali bir nechta backend xizmatlarida rejadan tashqari to'xtashlarni yo'q qildi.",
+      "exp.b3": "Tez-tez bajariladigan so'rovlarda Redis LFU keshlashni joriy etib, asosiy ma'lumotlar bazasi yukini kamaytirdi va API javob tezligini oshirdi.",
+      "exp.b4": "Python/Django'da to'liq CRUD REST API'larni yaratdi va frontend dasturchilarning ishga moslashuvini tezlashtirgan Swagger hujjatlarini yozdi.",
+      "edu.label": "ta'lim",
+      "edu.degree": "Bakalavr (B.Sc.), Computer Science",
+      "edu.dates": "2022-yil mart — 2025-yil avgust &nbsp;·&nbsp; Bitirgan",
+      "edu.detail": "Taqsimlangan tizimlar, backend arxitekturasi va dasturiy injiniring tamoyillariga e'tibor qaratganman. Algoritmlar, ma'lumotlar bazalari, operatsion tizimlar va tarmoq ilovalari bo'yicha kurslarni tugatganman.",
+      "awards.label": "mukofotlar va faxrlar",
+      "aw1.title": "Google Kickstart, F bosqichi, 2022",
+      "aw1.sub": "Dunyo bo'yicha top 50% · Mamlakat bo'yicha top 30%<br>Butun dunyo dasturchilari bilan bellashgan",
+      "aw2.title": "Informatika bo'yicha Milliy talabalar olimpiadasi",
+      "aw2.sub": "Finalchi · O'zbekiston · 2020-yil yanvar<br>Mamlakatdagi yetakchi dasturlash musobaqasi",
+      "contact.label": "aloqa",
+      "contact.sub": "Backend yoki full-stack dasturchi lavozimlarini izlayapman. Masofaviy va Namangandagi imkoniyatlarga ochiqman.",
+      "footer.loc": "Namangan, O'zbekiston"
+    },
+    ru: {
+      "nav.about": "обо мне", "nav.skills": "навыки", "nav.projects": "проекты",
+      "nav.exp": "опыт", "nav.edu": "образование", "nav.awards": "награды", "nav.contact": "контакты",
+      "nav.expm": "опыт работы", "nav.edum": "образование",
+      "cv": "↓ Скачать CV",
+      "hero.tag": "открыт к предложениям · Наманган, Узбекистан",
+      "hero.desc": "Backend-инженер с практическим опытом создания масштабируемых RESTful API и распределённых систем. Увлечён чистой архитектурой, оптимизацией баз данных и кодом, который масштабируется.",
+      "term.comment": "# Открыт к новым ролям",
+      "term.print": "\"Давайте свяжемся!\"",
+      "about.label": "обо мне",
+      "about.p1": "Я backend-инженер, создающий надёжные и высокопроизводительные системы на Python и его экосистеме. Меня волнуют чистая архитектура, эффективное проектирование баз данных и API, которыми приятно пользоваться другим разработчикам.",
+      "about.p2": "Я окончил Вистульский университет (Vistula University) по специальности Computer Science со степенью B.Sc., GPA — 3.99. Участвовал в Google Kickstart в мировом рейтинге и стал финалистом Национальной студенческой олимпиады по информатике в Узбекистане.",
+      "stat.1": "лет профессионального опыта", "stat.2": "одновременных пользователей", "stat.3": "ускорение CI/CD",
+      "skills.label": "технические навыки",
+      "sg.lang": "Языки", "sg.fw": "Фреймворки", "sg.db": "Базы данных", "sg.infra": "Инфраструктура и инструменты",
+      "projects.label": "избранные проекты",
+      "p.live": "● активен", "p.oss": "⬡ open source",
+      "p1.desc": "Распределённый сервис потокового воспроизведения музыки, который собирает и отдаёт музыку в большом масштабе.",
+      "p1.b1": "Параллельно обходит 5 музыкальных сайтов с помощью распределённого скрапинга",
+      "p1.b2": "Обслуживает до 200 тыс. одновременных слушателей",
+      "p1.b3": "Кеширование Redis LFU для ускорения выдачи треков",
+      "p2.desc": "Веб-сервис сокращения ссылок с аналитикой и собственным хешированием.",
+      "p2.b1": "Сокращает URL с помощью модифицированного алгоритма хеширования MD5",
+      "p2.b2": "Показывает статистику и детали по недавно сокращённым ссылкам",
+      "p3.desc": "Современная платформа Корана с переводами, аудиозаписями чтения и удобным интерфейсом для чтения.",
+      "p3.b1": "Позволяет читать Коран с переводами и навигацией по аятам",
+      "p3.b2": "Поддерживает аудиочтение и адаптивный современный интерфейс",
+      "p4.desc": "Лёгкий веб-фреймворк на Python, созданный для изучения backend-архитектуры и внутреннего устройства веб-фреймворков.",
+      "p4.b1": "Реализует маршрутизацию, обработку запросов и рендеринг шаблонов с нуля",
+      "p4.b2": "Задуман как учебный фреймворк, вдохновлённый современными backend-архитектурами",
+      "exp.label": "опыт работы",
+      "exp.date": "Апр 2023 —<br>Ноя 2023",
+      "exp.role": "Backend-инженер",
+      "exp.b1": "Сократил время выполнения тестов на 50%, распараллелив CI/CD-пайплайн, что ускорило релизный цикл и снизило затраты на вычисления.",
+      "exp.b2": "Устранил незапланированные простои нескольких backend-сервисов, найдя и исправив критические утечки памяти.",
+      "exp.b3": "Снизил нагрузку на основную базу данных, внедрив кеширование Redis LFU для частых запросов, и ускорил отклик API.",
+      "exp.b4": "Реализовал полноценные CRUD REST API на Python/Django и написал документацию Swagger, ускорившую онбординг frontend-разработчиков.",
+      "edu.label": "образование",
+      "edu.degree": "Бакалавр (B.Sc.), Computer Science",
+      "edu.dates": "Март 2022 — Август 2025 &nbsp;·&nbsp; Выпускник",
+      "edu.detail": "Сосредоточился на распределённых системах, backend-архитектуре и принципах программной инженерии. Прошёл курсы по алгоритмам, базам данных, операционным системам и сетевым приложениям.",
+      "awards.label": "награды и достижения",
+      "aw1.title": "Google Kickstart, раунд F, 2022",
+      "aw1.sub": "Топ-50% в мире · Топ-30% в стране<br>Соревновался с инженерами со всего мира",
+      "aw2.title": "Национальная студенческая олимпиада по информатике",
+      "aw2.sub": "Финалист · Узбекистан · январь 2020<br>Ведущее национальное соревнование по программированию",
+      "contact.label": "контакты",
+      "contact.sub": "Ищу позиции backend- или full-stack-инженера. Открыт к удалённой работе и предложениям в Намангане.",
+      "footer.loc": "Наманган, Узбекистан"
+    }
+  };
+
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var cvLinks = Array.prototype.slice.call(document.querySelectorAll('.js-cv'));
+
+  /* Remember the English text written in the HTML */
+  nodes.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
+
+  function setLang(lang) {
+    if (lang !== 'en' && !T[lang]) lang = DEFAULT_LANG;
+
+    nodes.forEach(function (el) {
+      var text = lang === 'en' ? undefined : T[lang][el.getAttribute('data-i18n')];
+      el.innerHTML = (typeof text === 'string') ? text : el.getAttribute('data-en');
+    });
+
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    cvLinks.forEach(function (a) { a.setAttribute('href', CV_FILES[lang]); });
+    document.documentElement.lang = lang;
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* storage unavailable */ }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+  setLang(saved === 'uz' || saved === 'ru' || saved === 'en' ? saved : DEFAULT_LANG);
+
+  /* Mobile menu */
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function () {
     hamburger.classList.toggle('open');
     mobileMenu.classList.toggle('open');
   });
-  function closeMenu() {
+  window.closeMenu = function () {
     hamburger.classList.remove('open');
     mobileMenu.classList.remove('open');
-  }
+  };
+})();
 </script>
 
 </body>
